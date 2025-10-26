@@ -220,6 +220,7 @@ int execute_assoc_client_stats_api(wifi_mon_collector_element_t *c_elem, wifi_mo
     }
 
     ret = wifi_getApAssociatedDeviceDiagnosticResult3(args->vap_index, &dev_array, &num_devs);
+    wifi_util_info_print(WIFI_MON,"%s:%d wifi_getApAssociatedDeviceDiagnosticResult3 gives ap_index:%d num_devs:%d\r\n", __func__, __LINE__, args->vap_index, num_devs);
     if (ret != RETURN_OK) {
         wifi_util_error_print(WIFI_MON,
             "%s : %d  Failed to get AP Associated Devices statistics for vap index %d \r\n",
